@@ -1,6 +1,16 @@
 // The Float Library: JavaFX inputs whose name sits inside them while empty and floats up above them
-// once filled, and frames and names that match them. The JavaFX UI app shows each one.
+// once filled, and frames and names that match them. The JavaFX UI project shows each one.
 plugins { `java-library` }
+
+// how an app names it: implementation("floatlib:float-library:1.+"), with includeBuild("../FloatLibrary")
+// in its settings.gradle.kts while the library isn't published anywhere
+group = "floatlib"
+// 1.<number of commits>: each commit moves it on by one, by itself (1.0 outside a git checkout)
+val commits = providers.exec {
+    commandLine("git", "rev-list", "--count", "HEAD")
+    isIgnoreExitValue = true
+}.standardOutput.asText.map { it.trim().ifEmpty { "0" } }
+version = "1." + commits.getOrElse("0")
 
 repositories { mavenCentral() }
 
