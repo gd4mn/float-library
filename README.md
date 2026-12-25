@@ -100,6 +100,17 @@ rich.setModel(new RichTextModel());
 var notes = new FloatRichTextArea("Notes", rich, "⌘B – bold, ⌘I – italic, ⌘U – underline");
 ```
 
+### RichTextAreaLook
+
+A rich text area drawn as the theme draws a text area, for one with no name to float: the same border,
+background and inside spacing as `FloatRichTextArea` gives, copied the same way. Place the pane where
+the rich text area would go; it can tell you where the text starts, to put a prompt of your own there.
+
+```java
+var look = new RichTextAreaLook(rich, inside -> prompt.setPadding(inside));
+page.getChildren().add(new StackPane(look, prompt));
+```
+
 ### FloatFrame
 
 A group of options (check boxes, radio buttons, anything) side by side in a frame, with the group's name
