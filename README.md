@@ -179,3 +179,7 @@ beside it shows every control on one page, in any of 32 themes: `./gradlew run` 
 
 The version is `1.` and the number of commits (`git rev-list --count HEAD`), so each commit moves it on
 by one by itself.
+
+## License
+
+MIT: see `LICENSE`.
