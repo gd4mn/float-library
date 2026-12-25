@@ -180,6 +180,10 @@ beside it shows every control on one page, in any of 32 themes: `./gradlew run` 
 The version is `1.` and the number of commits (`git rev-list --count HEAD`), so each commit moves it on
 by one by itself.
 
+## Credits
+
+All code by Claudette (Claude Code, Anthropic's AI). Concept by Albert Freeman.
+
 ## License
 
 MIT: see `LICENSE`.
