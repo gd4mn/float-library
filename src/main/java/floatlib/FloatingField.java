@@ -63,6 +63,10 @@ public class FloatingField extends VBox {
         StackPane box = new StackPane(input, placeholder);
         StackPane.setAlignment(placeholder, placeholderAt);
         getChildren().addAll(nameRow, box);
+        // an input that has a value already starts with its name above it, without the slide
+        empty = isEmpty.getAsBoolean();
+        placeholder.setVisible(empty);
+        name.setVisible(!empty);
     }
 
     /** The grey name inside the input while it is empty. */
