@@ -173,7 +173,8 @@ Platform.runLater(Floats::themeChanged);
 
 ## Building and versions
 
-`./gradlew build` builds it alone (Java 27; Gradle and JavaFX 27.0.1 are fetched). The JavaFX UI project
+`./gradlew build` builds it alone (Java 27; Gradle and JavaFX 27.0.1 are fetched). The API
+documentation (JavaDoc) is in `doc/`: open `doc/index.html`. `./gradlew javadoc` rebuilds it after a change. The JavaFX UI project
 beside it shows every control on one page, in any of 32 themes: `./gradlew run` there.
 
 The version is `1.` and the number of commits (`git rev-list --count HEAD`), so each commit moves it on

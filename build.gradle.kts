@@ -33,3 +33,14 @@ dependencies {
 }
 
 java { toolchain { languageVersion = JavaLanguageVersion.of(27) } }
+
+// ./gradlew javadoc writes the API documentation to doc/, kept in the repository beside the code
+tasks.javadoc {
+    setDestinationDir(file("doc"))
+    title = "Float Library"  // no version: it moves on with every commit, and the doc would always be behind
+    (options as StandardJavadocDocletOptions).apply {
+        windowTitle = "Float Library"
+        links("https://docs.oracle.com/en/java/javase/27/docs/api/", "https://openjfx.io/javadoc/27/")
+        addBooleanOption("Xdoclint:all,-missing", true)
+    }
+}
