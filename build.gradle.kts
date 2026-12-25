@@ -7,6 +7,7 @@ plugins { `java-library` }
 group = "floatlib"
 // 1.<number of commits>: each commit moves it on by one, by itself (1.0 outside a git checkout)
 val commits = providers.exec {
+    workingDir = layout.projectDirectory.asFile  // this repository's, even when built from another project
     commandLine("git", "rev-list", "--count", "HEAD")
     isIgnoreExitValue = true
 }.standardOutput.asText.map { it.trim().ifEmpty { "0" } }
