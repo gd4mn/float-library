@@ -100,7 +100,7 @@ public class FloatingField extends VBox {
 
     /**
      * Puts the placeholder where the input starts its own text: where `inner` (a part of the input found
-     * by style class, or the input itself if null) starts its text, again after each theme change.
+     * by style class, or the input itself if null) starts its text, once it is in a scene and after each theme change.
      */
     protected void alignPlaceholderTo(Region input, String inner) {
         Runnable align = () -> {
@@ -113,6 +113,8 @@ public class FloatingField extends VBox {
             placeholder.setPadding(new Insets(0, 0, 0, left));
         };
         Floats.onThemeChange(() -> Platform.runLater(align));  // once laid out in the new theme
-        Platform.runLater(align);
+        Floats.whenInScene(input, align);
+        // whenever the theme's look comes in, however late (before the layout, so the placeholder has room for it)
+        if (inner == null) input.insetsProperty().addListener((o, was, now) -> placeholder.setPadding(new Insets(0, 0, 0, now.getLeft())));
     }
 }

@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.css.PseudoClass;
 import javafx.geometry.Insets;
 import javafx.scene.control.TextArea;
@@ -89,10 +88,12 @@ public class RichTextAreaLook extends StackPane {
         };
         rich.focusedProperty().addListener((o, was, now) -> copyLook.run());
         Floats.onThemeChange(copyLook);
-        Platform.runLater(() -> {  // JavaFX's own look, once it is in, before any copying
-            rich.applyCss();
-            ownBackground[0] = rich.getBackground();
-            ownBorder[0] = rich.getBorder();
+        Floats.whenInScene(this, () -> {
+            if (!copied[0]) {  // JavaFX's own look, once it is in, before any copying
+                rich.applyCss();
+                ownBackground[0] = rich.getBackground();
+                ownBorder[0] = rich.getBorder();
+            }
             copyLook.run();
         });
         getChildren().addAll(plain, focused);

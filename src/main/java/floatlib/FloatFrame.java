@@ -1,6 +1,5 @@
 package floatlib;
 
-import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -39,7 +38,7 @@ public class FloatFrame extends VBox {
             frame.setBorder(look.getBorder());
         };
         Floats.onThemeChange(copyLook);
-        Platform.runLater(copyLook);
+        Floats.whenInScene(look, copyLook);
         getChildren().addAll(name, frame);
         setMinWidth(0);
     }
