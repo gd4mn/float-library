@@ -3,6 +3,9 @@ package floatlib;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import javafx.application.Platform;
+import javafx.scene.Node;
+
 /**
  * What the Float Library's controls share: the style classes their parts carry, for an app's stylesheet
  * (its fonts, say), and the news that the theme has changed.
@@ -33,5 +36,14 @@ public final class Floats {
     /** Runs `also` after each theme change, as told by {@link #themeChanged()}. */
     static void onThemeChange(Runnable also) {
         ON_THEME_CHANGE.add(also);
+    }
+
+    /**
+     * Runs `measure` once `node` is in a scene, and again whenever it is put into one: only there does it have
+     * the theme's look. Measured sooner, a control has no border, padding or font of the theme's yet.
+     */
+    static void whenInScene(Node node, Runnable measure) {
+        if (node.getScene() != null) Platform.runLater(measure);
+        node.sceneProperty().addListener((o, was, now) -> { if (now != null) Platform.runLater(measure); });
     }
 }
