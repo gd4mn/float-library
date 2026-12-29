@@ -33,7 +33,7 @@ public class FloatingField extends VBox {
     private boolean empty = true;
 
     /**
-     * @param nameText      the input's name, as the placeholder ("…" added) and as the name above
+     * @param nameText      the input's name, as the placeholder ("..." added) and as the name above
      * @param input         the input, which takes the whole width given
      * @param hint          a few words at the right end of the name's line, or null
      * @param placeholderAt where the placeholder sits in the input: CENTER_LEFT for one line, TOP_LEFT for more
@@ -56,7 +56,7 @@ public class FloatingField extends VBox {
         nameRow.setAlignment(Pos.BOTTOM_LEFT);
         nameRow.setViewOrder(-1);  // drawn over the input, so the name doesn't slide out from under it
 
-        placeholder = new Label(nameText + "…");
+        placeholder = new Label(nameText + "...");  // three periods: on a Mac, JavaFX cuts off the right of the one character
         placeholder.getStyleClass().add(Floats.PLACEHOLDER);
         placeholder.setOpacity(0.5);  // grey in any theme, as a prompt is
         placeholder.setMouseTransparent(true);

@@ -8,7 +8,7 @@ whole form can share one look.
 Package `floatlib`, for JavaFX 27 and Java 27.
 
 ```
- Text field…                         ← empty: the name is the placeholder, in grey
+ Text field...                       ← empty: the name is the placeholder, in grey
 ┌──────────────────────────────────┐
 └──────────────────────────────────┘
 
